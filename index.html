@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libert Kanojerera | Data & Analytics Engineer</title>
+<meta name="description" content="Libert Kanojerera, data and analytics engineer. Cloud data platforms on AWS, Azure and dbt, applied AI, and sixteen years of national health supply chain systems.">
+<meta property="og:title" content="Libert Kanojerera | Data & Analytics Engineer">
+<meta property="og:description" content="Cloud data platforms, applied AI, and sixteen years of national health supply chain systems.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F7F6;
+    --ink: #15232D;
+    --muted: #53646E;
+    --rule: #C9D4D6;
+    --verified: #1E6B48;
+    --pending: #A8690F;
+    --wash: #E3ECEA;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--verified); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, .button:focus-visible {
+    outline: 3px solid var(--pending);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Hero */
+  header.hero { padding: 4.5rem 0 3rem; }
+  .name { font-size: 1.0625rem; font-weight: 700; margin: 0 0 2.5rem; }
+  h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4.1rem);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.5rem;
+    max-width: 15ch;
+  }
+  .lede { font-size: 1.25rem; line-height: 1.5; max-width: 52ch; margin: 0 0 2rem; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 3.5rem; }
+  .button {
+    display: inline-block;
+    padding: 0.7rem 1.15rem;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.98rem;
+    border-radius: 3px;
+  }
+  .button.primary { background: var(--ink); color: var(--paper); }
+  .button:hover { background: var(--wash); }
+  .button.primary:hover { background: #24394A; }
+
+  /* Lineage figure: the one bold element */
+  figure.lineage { margin: 0; }
+  .lineage-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lineage svg { display: block; width: 100%; min-width: 820px; height: auto; }
+  .lineage figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.75rem; max-width: 60ch; }
+  .node rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+  .node.planned rect { fill: var(--paper); stroke: var(--pending); stroke-dasharray: 5 4; }
+  .node text { font-family: "Public Sans", Arial, sans-serif; fill: var(--ink); }
+  .node .t { font-size: 13px; font-weight: 700; }
+  .node .s { font-size: 11px; fill: var(--muted); }
+  .node.planned .t { fill: var(--pending); }
+  .edge { fill: none; stroke: var(--verified); stroke-width: 2; }
+  .edge.planned { stroke: var(--pending); stroke-dasharray: 5 4; }
+  .tick { fill: var(--verified); }
+  @media (prefers-reduced-motion: no-preference) {
+    .edge.draw { stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw 0.7s ease-out forwards; }
+    .edge.d1 { animation-delay: 0.15s; } .edge.d2 { animation-delay: 0.55s; }
+    .edge.d3 { animation-delay: 0.95s; } .edge.d4 { animation-delay: 1.35s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+  }
+
+  /* Sections */
+  section { padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+  h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
+  .section-intro { color: var(--muted); margin: 0 0 2rem; max-width: var(--measure); }
+  .grid { display: grid; grid-template-columns: 14rem 1fr; gap: 2.5rem; }
+  .grid > .side h2 { position: sticky; top: 1.5rem; }
+
+  /* Projects */
+  .project { padding: 0 0 2.25rem; margin: 0 0 2.25rem; border-bottom: 1px solid var(--rule); max-width: var(--measure); }
+  .project:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .project h3 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 0.35rem; font-weight: 700; }
+  .project h3 a { color: var(--ink); }
+  .status { font-size: 0.85rem; font-weight: 500; margin: 0 0 0.75rem; }
+  .status .dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: 0.05em; }
+  .status.live .dot { background: var(--verified); }
+  .status.wip { color: var(--pending); }
+  .status.wip .dot { background: var(--pending); }
+  .project p { margin: 0 0 0.75rem; }
+  .project ul { margin: 0 0 0.9rem; padding-left: 1.15rem; }
+  .project li { margin-bottom: 0.4rem; }
+  .stack { font-size: 0.92rem; color: var(--muted); margin: 0; }
+  .stack strong { color: var(--ink); font-weight: 500; }
+
+  /* Experience timeline: a real sequence */
+  ol.timeline { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+  ol.timeline li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.25rem; padding: 0 0 1.75rem; }
+  .years { font-weight: 700; color: var(--muted); font-size: 0.95rem; padding-top: 0.15rem; }
+  .role { font-weight: 700; margin: 0; }
+  .org { margin: 0 0 0.35rem; color: var(--muted); }
+  ol.timeline p.what { margin: 0; }
+
+  /* Numbers that matter */
+  dl.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin: 2.5rem 0 0; max-width: var(--measure); }
+  dl.facts div { border-left: 3px solid var(--verified); padding-left: 0.9rem; }
+  dl.facts dt { font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+  dl.facts dd { margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--muted); }
+
+  /* Toolkit */
+  .toolkit { max-width: var(--measure); }
+  .toolkit p { margin: 0 0 1rem; }
+  .toolkit strong { display: block; font-weight: 700; }
+
+  .edu p { margin: 0 0 0.6rem; max-width: var(--measure); }
+
+  footer { border-top: 1px solid var(--rule); padding: 3rem 0 4rem; }
+  footer h2 { margin-bottom: 0.75rem; }
+  footer p { max-width: var(--measure); margin: 0 0 1.5rem; }
+  .small { font-size: 0.85rem; color: var(--muted); margin-top: 2.5rem; }
+
+  @media (max-width: 760px) {
+    header.hero { padding-top: 2.5rem; }
+    .grid { grid-template-columns: 1fr; gap: 1rem; }
+    .grid > .side h2 { position: static; }
+    ol.timeline li { grid-template-columns: 1fr; gap: 0.2rem; }
+    dl.facts { grid-template-columns: 1fr; }
+    .lineage figcaption::after { content: " Scroll sideways to see the whole flow."; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="name">Libert Kanojerera</p>
+    <h1>I build data systems people can trust.</h1>
+    <p class="lede">Data and analytics engineer. For sixteen years I ran the information systems behind Zimbabwe's national medicine supply chain. Now I build cloud data platforms on AWS, Azure and dbt, tested from the first API call to the last dashboard.</p>
+    <div class="actions">
+      <a class="button primary" href="mailto:kanojerera@gmail.com">Email me</a>
+      <a class="button" href="https://www.linkedin.com/in/kanojerera">LinkedIn</a>
+      <a class="button" href="https://github.com/LibertyKanojerera">GitHub</a>
+    </div>
+
+    <figure class="lineage">
+      <div class="lineage-scroll">
+      <svg viewBox="0 0 960 250" role="img" aria-labelledby="lin-title lin-desc">
+        <title id="lin-title">Lineage of the PAH Analytics Platform</title>
+        <desc id="lin-desc">Three sources (the CMS Medicare Part D API, the NPPES provider registry and an application Postgres database) land as Parquet on S3, then flow through dbt staging, intermediate and mart models. Dashboards are the next stage and not yet built.</desc>
+
+        <!-- edges -->
+        <path class="edge draw d1" d="M190 45 C 230 45, 230 125, 262 125"/>
+        <path class="edge draw d1" d="M190 125 L 262 125"/>
+        <path class="edge draw d1" d="M190 205 C 230 205, 230 125, 262 125"/>
+        <path class="edge draw d2" d="M422 125 L 462 125"/>
+        <path class="edge draw d3" d="M582 125 L 622 125"/>
+        <path class="edge draw d4" d="M742 125 L 782 125"/>
+
+        <!-- sources -->
+        <g class="node"><rect x="10" y="20" width="180" height="50" rx="3"/>
+          <text class="t" x="24" y="41">CMS Part D API</text><text class="s" x="24" y="58">paginated REST</text></g>
+        <g class="node"><rect x="10" y="100" width="180" height="50" rx="3"/>
+          <text class="t" x="24" y="121">NPPES registry</text><text class="s" x="24" y="138">rate-limited, throttled</text></g>
+        <g class="node"><rect x="10" y="180" width="180" height="50" rx="3"/>
+          <text class="t" x="24" y="201">App Postgres</text><text class="s" x="24" y="218">incremental on a watermark</text></g>
+
+        <!-- landing -->
+        <g class="node"><rect x="262" y="92" width="160" height="66" rx="3"/>
+          <text class="t" x="276" y="115">S3 landing zone</text><text class="s" x="276" y="132">Parquet, provenance,</text><text class="s" x="276" y="147">commit manifests</text></g>
+
+        <!-- dbt -->
+        <g class="node"><rect x="462" y="92" width="120" height="66" rx="3"/>
+          <text class="t" x="476" y="115">dbt staging</text><text class="s" x="476" y="132">reconciled to</text><text class="s" x="476" y="147">landing</text></g>
+        <g class="node"><rect x="622" y="92" width="120" height="66" rx="3"/>
+          <text class="t" x="636" y="115">Intermediate</text><text class="s" x="636" y="132">Type 2 prescriber</text><text class="s" x="636" y="147">history</text></g>
+        <g class="node"><rect x="782" y="92" width="168" height="66" rx="3"/>
+          <text class="t" x="796" y="115">Marts</text><text class="s" x="796" y="132">facts, dimensions,</text><text class="s" x="796" y="147">survival cohort</text></g>
+
+        <!-- tests band -->
+        <path class="tick" d="M462 182 h488 v3 h-488 z"/>
+        <text x="462" y="205" font-size="12" font-weight="700" fill="#1E6B48" font-family="Public Sans, Arial, sans-serif">188 data tests and 11 unit tests across every layer</text>
+
+        <!-- planned -->
+        <g class="node planned"><rect x="782" y="20" width="168" height="50" rx="3"/>
+          <text class="t" x="796" y="41">Dashboards</text><text class="s" x="796" y="58">Streamlit and Power BI, next</text></g>
+        <path class="edge planned" d="M866 92 L 866 70"/>
+      </svg>
+      </div>
+      <figcaption>The lineage of my current project, the PAH Analytics Platform, as built so far. Solid green is built and tested. Dashed amber is next.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap grid">
+    <div class="side"><h2>Work</h2></div>
+    <div>
+      <article class="project">
+        <h3><a href="https://github.com/LibertyKanojerera/pah-platform-snowflake-dbt-dagster">PAH Analytics Platform on AWS and dbt</a></h3>
+        <p class="status wip"><span class="dot" aria-hidden="true"></span>In progress since September 2026</p>
+        <p>An analytics platform for Pulmonary Arterial Hypertension therapies, rebuilt on AWS and dbt from an earlier Azure Databricks version. It runs on public CMS Medicare Part D data and a synthetic patient cohort.</p>
+        <ul>
+          <li>Python ingestion lands provenance-stamped Parquet on S3 behind commit manifests. Retries back off with jitter, checkpoints advance only after a successful landing, and integration tests rerun every load to prove it is idempotent.</li>
+          <li>14 dbt models on DuckDB read the landing zone directly. Tests reconcile each layer to the one before it, encode the bounds on CMS beneficiary suppression, and catch distribution drift. Mutation checks prove the key tests fail when a model breaks.</li>
+          <li>Terraform provisions S3, IAM and Secrets Manager. GitHub Actions reaches AWS through OIDC federation, so CI holds no long-lived credentials.</li>
+        </ul>
+        <p class="stack"><strong>Built with</strong> Python, dbt Core, DuckDB, AWS, Terraform, GitHub Actions, Parquet, pytest, sqlfluff</p>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/LibertyKanojerera/ai-usecase-intake">AI Use Case Intake and Risk Check</a></h3>
+        <p class="status live"><span class="dot" aria-hidden="true"></span>November 2026</p>
+        <p>An intake and risk review tool for proposed AI projects, with a config-driven rubric mapped to the NIST AI RMF and screening for EU AI Act exposure.</p>
+        <ul>
+          <li>Deterministic rules set a minimum risk tier the model can raise but never lower. Personal data is masked before any model call, and the audit log is insert-only.</li>
+          <li>On 11 synthetic requests with expected tiers fixed before any code was written, rules alone matched 10. A prompt-injection attempt could not move the floor. 171 automated tests.</li>
+        </ul>
+        <p class="stack"><strong>Built with</strong> Python, Streamlit, Claude API, Microsoft Presidio, SQLite</p>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/LibertyKanojerera/RatGuard-DC">RatGuard DC</a></h3>
+        <p class="status live"><span class="dot" aria-hidden="true"></span>October 2026, AI for Good: DC Sustainability Challenge</p>
+        <p>Forecasts next-quarter rat complaints across about 570 DC census block groups from 311 requests, city open data and weather, and turns the drivers into plain-language fix plans.</p>
+        <ul>
+          <li>Validated out of time with a purge gap and bootstrap confidence intervals. The top 10% of flagged areas captured 36.9% of next-quarter requests, and the write-up says plainly how little the model adds over a naive baseline.</li>
+          <li>An equity audit compares expected and observed complaints by income and ward to find places where 311 may be missing problems.</li>
+        </ul>
+        <p class="stack"><strong>Built with</strong> Python, XGBoost, SHAP, GeoPandas, Streamlit</p>
+      </article>
+
+      <article class="project">
+        <h3>Earlier and team projects</h3>
+        <ul>
+          <li><strong>PAH platform on Azure Databricks</strong>, the original build: a Bronze, Silver and Gold medallion platform with Unity Catalog, survival modeling of therapy persistence, and a Power BI semantic model.</li>
+          <li><a href="https://github.com/LibertyKanojerera/PneumaQuery"><strong>PneumaQuery</strong></a>: an AI digital twin for post-transplant monitoring. Its risk classifier misclassified no high-risk patient as low-risk, and alerts reach Salesforce over OAuth2.</li>
+          <li><strong>Mortgage denial prediction</strong> on 2024 HMDA data: a team comparison of classifiers on 90,957 Virginia applications, with fair-lending checks for outcome leakage and race proxies.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap grid">
+    <div class="side"><h2>Experience</h2></div>
+    <div>
+      <ol class="timeline">
+        <li><span class="years">2026</span><div>
+          <p class="role">Advanced Digital Innovation Intern, SLED Program</p>
+          <p class="org">United Therapeutics, Silver Spring, MD</p>
+          <p class="what">Co-developed two AI concepts with retrieval and human review, one for pharmacovigilance and one for medical information, and pitched them to the Digital Innovation executive team.</p></div></li>
+        <li><span class="years">2016 to 2025</span><div>
+          <p class="role">MIS Manager, Data Analytics and Engineering Lead</p>
+          <p class="org">Chemonics International, USAID Global Health Supply Chain Program, Zimbabwe</p>
+          <p class="what">Integrated four national health systems over HL7/FHIR across 1,800+ facilities, led the ERP upgrade to Dynamics 365 Business Central, ran daily ETL over 100,000+ records a month, and validated eight pharmaceutical warehouses in two countries.</p></div></li>
+        <li><span class="years">2009 to 2016</span><div>
+          <p class="role">MIS Officer, Supply Chain Data Analyst and Developer</p>
+          <p class="org">John Snow, Inc., USAID | DELIVER and SCMS, Zimbabwe</p>
+          <p class="what">Built the Top Up software behind Delivery Team Topping Up, a national "rolling warehouse" that reached 99% of service delivery points, and redesigned a resupply calculation so that 480+ manual sums per order became four questions and one click.</p></div></li>
+        <li><span class="years">2001 to 2009</span><div>
+          <p class="role">IT Officer and Web Developer</p>
+          <p class="org">SAfAIDS, SEATINI and the University of Zimbabwe</p>
+          <p class="what">Systems administration, networks and web development for regional health and trade organizations.</p></div></li>
+      </ol>
+
+      <dl class="facts">
+        <div><dt>1,800+</dt><dd>health facilities on integrated national systems</dd></div>
+        <div><dt>About 1,900</dt><dd>nurses, pharmacists and warehouse staff trained</dd></div>
+        <div><dt>Grand Prize</dt><dd>USAID Science &amp; Technology Pioneers Prize, 2014</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap grid">
+    <div class="side"><h2>Toolkit</h2></div>
+    <div class="toolkit">
+      <p><strong>Data engineering</strong>Python, SQL, dbt Core, DuckDB, Azure Databricks (Spark, Delta Lake, Unity Catalog), AWS (S3, IAM, Secrets Manager), Terraform, PostgreSQL, SQL Server, Docker, GitHub Actions</p>
+      <p><strong>Analytics and machine learning</strong>pandas, scikit-learn, XGBoost, SHAP, lifelines, R (tidyverse, caret, glmnet), forecasting, survival analysis, Power BI, Tableau, Streamlit</p>
+      <p><strong>Applied AI and governance</strong>Retrieval-augmented generation, Claude API with structured outputs, Microsoft Foundry, NIST AI RMF, EU AI Act screening, fairness auditing</p>
+      <p><strong>Health data and enterprise systems</strong>HL7/FHIR, GS1 product master data, eLMIS, Dynamics 365 Business Central, DHIS2, GxP validation</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap grid">
+    <div class="side"><h2>Education</h2></div>
+    <div class="edu">
+      <p><strong>MS Business Analytics and Artificial Intelligence</strong>, STEM-designated, American University, Kogod School of Business, December 2026</p>
+      <p><strong>MBA</strong>, National University of Science and Technology, Zimbabwe</p>
+      <p><strong>BSc (Hons) Electrical Engineering</strong>, University of Zimbabwe</p>
+      <p>Microsoft Certified: Azure AI Fundamentals. ITIL 4 Foundation.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap grid">
+    <div class="side"><h2>Contact</h2></div>
+    <div>
+      <p>I'm looking for data engineering, analytics engineering, AI engineering and data architecture roles, especially in healthcare, life sciences and consulting. I'm based in Arlington, Virginia.</p>
+      <div class="actions">
+        <a class="button primary" href="mailto:kanojerera@gmail.com">Email me</a>
+        <a class="button" href="https://www.linkedin.com/in/kanojerera">LinkedIn</a>
+        <a class="button" href="https://github.com/LibertyKanojerera">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
