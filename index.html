@@ -72,6 +72,9 @@
   }
   .lede { font-size: 1.25rem; line-height: 1.5; max-width: 52ch; margin: 0 0 2rem; color: var(--ink); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 3.5rem; }
+  .hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: start; }
+  .portrait { margin: 0.4rem 0 0; }
+  .portrait img { display: block; width: 13.5rem; height: 13.5rem; border-radius: 50%; object-fit: cover; background: var(--wash); border: 4px solid #fff; box-shadow: 0 0 0 1px var(--rule); }
   .button {
     display: inline-block;
     padding: 0.7rem 1.15rem;
@@ -158,6 +161,9 @@
 
   @media (max-width: 760px) {
     header.hero { padding-top: 2.5rem; }
+    .hero-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .portrait { order: -1; margin: 0; }
+    .portrait img { width: 7.5rem; height: 7.5rem; }
     .grid { grid-template-columns: 1fr; gap: 1rem; }
     .grid > .side h2 { position: static; }
     ol.timeline li { grid-template-columns: 1fr; gap: 0.2rem; }
@@ -183,6 +189,8 @@
 
 <header class="hero" id="top">
   <div class="wrap">
+    <div class="hero-intro">
+    <div>
     <h1>I build data systems people can trust.</h1>
     <p class="lede">Data and analytics engineer. For sixteen years I ran the information systems behind Zimbabwe's national medicine supply chain. Now I build cloud data platforms on AWS, Azure and dbt, with tests at every layer from the first API call to the finished data model.</p>
     <div class="actions">
@@ -190,6 +198,14 @@
       <a class="button" href="Libert_Kanojerera_Resume.pdf">Résumé (PDF)</a>
       <a class="button" href="https://www.linkedin.com/in/kanojerera">LinkedIn</a>
       <a class="button" href="https://github.com/LibertyKanojerera">GitHub</a>
+    </div>
+    </div>
+    <figure class="portrait">
+      <picture>
+        <source srcset="libert-kanojerera.webp" type="image/webp">
+        <img src="libert-kanojerera.jpg" width="480" height="480" alt="Libert Kanojerera">
+      </picture>
+    </figure>
     </div>
 
     <figure class="lineage">
