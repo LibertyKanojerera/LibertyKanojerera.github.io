@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Libert Kanojerera | Data & Analytics Engineer</title>
-<meta name="description" content="Libert Kanojerera, data and analytics engineer. Cloud data platforms on AWS, Azure and dbt, applied AI, and sixteen years of national health supply chain systems.">
+<meta name="description" content="Libert Kanojerera, data and analytics engineer. Cloud data platforms on AWS, Azure, dbt and Dagster, applied AI, and sixteen years of national health supply chain systems.">
 <meta property="og:title" content="Libert Kanojerera | Data & Analytics Engineer">
 <meta property="og:description" content="Cloud data platforms, applied AI, and sixteen years of national health supply chain systems.">
 <meta property="og:type" content="website">
@@ -192,7 +192,7 @@
     <div class="hero-intro">
     <div>
     <h1>I build data systems people can trust.</h1>
-    <p class="lede">Data and analytics engineer. For sixteen years I ran the information systems behind Zimbabwe's national medicine supply chain. Now I build cloud data platforms on AWS, Azure and dbt, with tests at every layer from the first API call to the finished data model.</p>
+    <p class="lede">Data and analytics engineer. For sixteen years I ran the information systems behind Zimbabwe's national medicine supply chain. Now I build cloud data platforms on AWS, Azure, dbt and Dagster, with tests at every layer from the first API call to the finished data model.</p>
     <div class="actions">
       <a class="button primary" href="mailto:kanojerera@gmail.com">Email me</a>
       <a class="button" href="Libert_Kanojerera_Resume.pdf">Résumé (PDF)</a>
@@ -210,9 +210,9 @@
 
     <figure class="lineage">
       <div class="lineage-scroll">
-      <svg viewBox="0 0 960 250" role="img" aria-labelledby="lin-title lin-desc">
+      <svg viewBox="0 0 960 276" role="img" aria-labelledby="lin-title lin-desc">
         <title id="lin-title">Lineage of the PAH Analytics Platform</title>
-        <desc id="lin-desc">Three sources (the CMS Medicare Part D API, the NPPES provider registry and an application Postgres database) land as Parquet on S3, then flow through dbt staging, intermediate and mart models. Dashboards are the next stage and not yet built.</desc>
+        <desc id="lin-desc">Three sources (the CMS Medicare Part D API, the NPPES provider registry and an application Postgres database) land as Parquet on S3, then flow through dbt staging, intermediate and mart models. Dagster orchestrates the whole flow as software-defined assets. Dashboards are the next stage and not yet built.</desc>
 
         <!-- edges -->
         <path class="edge draw d1" d="M190 45 C 230 45, 230 125, 262 125"/>
@@ -246,6 +246,10 @@
         <path class="tick" d="M462 182 h488 v3 h-488 z"/>
         <text x="462" y="205" font-size="12" font-weight="700" fill="#1E6B48" font-family="Public Sans, Arial, sans-serif">188 data tests and 11 unit tests across every layer</text>
 
+        <!-- orchestration band -->
+        <path class="tick" d="M10 246 h940 v3 h-940 z"/>
+        <text x="10" y="269" font-size="12" font-weight="700" fill="#1E6B48" font-family="Public Sans, Arial, sans-serif">Orchestrated in Dagster: 18 software-defined assets, 146 dbt tests as asset checks</text>
+
         <!-- planned -->
         <g class="node planned"><rect x="782" y="20" width="168" height="50" rx="3"/>
           <text class="t" x="796" y="41">Dashboards</text><text class="s" x="796" y="58">Streamlit and Power BI, next</text></g>
@@ -262,15 +266,16 @@
     <div class="side"><h2>Work</h2></div>
     <div>
       <article class="project">
-        <h3><a href="https://github.com/LibertyKanojerera/pah-platform-snowflake-dbt-dagster">PAH Analytics Platform on AWS and dbt</a></h3>
+        <h3><a href="https://github.com/LibertyKanojerera/pah-platform-snowflake-dbt-dagster">PAH Analytics Platform on AWS, dbt and Dagster</a></h3>
         <p class="status wip"><span class="dot" aria-hidden="true"></span>In progress since September 2026</p>
         <p>An analytics platform for Pulmonary Arterial Hypertension therapies, rebuilt on AWS and dbt from an earlier Azure Databricks version. It runs on public CMS Medicare Part D data and a synthetic patient cohort.</p>
         <ul>
           <li>Python ingestion lands provenance-stamped Parquet on S3 behind commit manifests. Retries back off with jitter, checkpoints advance only after a successful landing, and integration tests rerun every load to prove it is idempotent.</li>
           <li>14 dbt models on DuckDB read the landing zone directly. Tests reconcile each layer to the one before it, encode the bounds on CMS beneficiary suppression, and catch distribution drift. Mutation checks prove the key tests fail when a model breaks.</li>
+          <li>Dagster orchestrates the pipeline as software-defined assets. Four extraction assets feed the dbt models through dagster-dbt, lineage comes from the dbt manifest rather than being kept by hand, and 146 dbt tests run as asset checks. Runs are queued one at a time around DuckDB's single-writer limit.</li>
           <li>Terraform provisions S3, IAM and Secrets Manager. GitHub Actions reaches AWS through OIDC federation, so CI holds no long-lived credentials.</li>
         </ul>
-        <p class="stack"><strong>Built with</strong> Python, dbt Core, DuckDB, AWS, Terraform, GitHub Actions, Parquet, pytest, sqlfluff</p>
+        <p class="stack"><strong>Built with</strong> Python, dbt Core, Dagster, DuckDB, AWS, Terraform, GitHub Actions, Parquet, pytest, sqlfluff</p>
       </article>
 
       <article class="project">
@@ -313,8 +318,8 @@
     <div>
       <ol class="timeline">
         <li><span class="years">2026</span><div>
-          <p class="role">Advanced Digital Innovation Intern, SLED Program</p>
-          <p class="org">United Therapeutics, Silver Spring, MD</p>
+          <p class="role">Digital Innovation and Data Sciences Advanced Intern</p>
+          <p class="org">United Therapeutics, Department of Innovative Technology, Silver Spring, MD</p>
           <p class="what">Co-developed two AI concepts with retrieval and human review: AI Safety Copilot, for spotting drug safety signals earlier, which I pitched to the Digital Innovation executive team, and GMatrIx, for answering medical inquiries faster.</p></div></li>
         <li><span class="years">2016 to 2025</span><div>
           <p class="role">MIS Manager, Data Analytics and Engineering Lead</p>
@@ -343,7 +348,7 @@
   <div class="wrap grid">
     <div class="side"><h2>Toolkit</h2></div>
     <div class="toolkit">
-      <p><strong>Data engineering</strong>Python, SQL, dbt Core, DuckDB, Azure Databricks (Spark, Delta Lake, Unity Catalog), AWS (S3, IAM, Secrets Manager), Terraform, PostgreSQL, SQL Server, Docker, GitHub Actions</p>
+      <p><strong>Data engineering</strong>Python, SQL, dbt Core, Dagster, DuckDB, Azure Databricks (Spark, Delta Lake, Unity Catalog), AWS (S3, IAM, Secrets Manager), Terraform, PostgreSQL, SQL Server, Docker, GitHub Actions</p>
       <p><strong>Analytics and machine learning</strong>pandas, scikit-learn, XGBoost, SHAP, lifelines, R (tidyverse, caret, glmnet), forecasting, survival analysis, Power BI, Tableau, Streamlit</p>
       <p><strong>Applied AI and governance</strong>Retrieval-augmented generation, Claude API with structured outputs, Microsoft Foundry, NIST AI RMF, EU AI Act screening, fairness auditing</p>
       <p><strong>Health data and enterprise systems</strong>HL7/FHIR, GS1 product master data, eLMIS, Dynamics 365 Business Central, DHIS2, GxP validation</p>
